@@ -1,23 +1,33 @@
 name: Unzip
+
 on:
   workflow_dispatch:
-permissions:
-  contents: write
+
 jobs:
   unzip:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Unzip
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Unzip file
         run: |
-          unzip -o Sasa-dev-free-bot-base.zip
-          cp -r Sasa-dev-free-bot-base/sasa-dev-official/* . || cp -r Sasa-dev-free-bot-base/* .
-          rm -rf Sasa-dev-free-bot-base Sasa-dev-free-bot-base.zip
+          unzip -o LAKSHAN_X_MD_FINAL_PUBLIC.zip
+          rm LAKSHAN_X_MD_FINAL_PUBLIC.zip
+          # unzip unama ena folder eke athule thiyena files tika eliyata ganna
+          # folder eke nama mokak unath meka wada karanawa
+          for d in */; do
+            if [ "$d" != ".github/" ]; then
+              cp -r "$d". . 2>/dev/null || true
+              rm -rf "$d"
+            fi
+          done
           ls -la
-      - name: Commit
+
+      - name: Commit files
         run: |
-          git config user.name "github-actions"
-          git config user.email "actions@github.com"
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
           git add -A
-          git commit -m "unzip bot" || echo "nothing"
-          git push
+          git commit -m "Unzipped LAKSHAN_X_MD" || echo "No changes to commit"
+          git push 
