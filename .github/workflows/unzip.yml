@@ -3,16 +3,20 @@ name: Unzip
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   unzip:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Unzip file
         run: |
-          ls -la
           unzip -o LAKSHAN_X_MD_BASE.zip
           rm LAKSHAN_X_MD_BASE.zip
           for d in */; do
