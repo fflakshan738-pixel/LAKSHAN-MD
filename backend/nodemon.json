@@ -1,0 +1,6 @@
+{
+  "delay": 500,
+  "ignore": ["src/commands/**/*.js"],
+  "watch": ["src"],
+  "ext": "js,json"
+}
