@@ -1,14 +1,11 @@
-FROM node:20-slim
+FROM node:22-slim
 
 WORKDIR /app
 
-COPY package*.json ./
-COPY yarn.lock ./
+COPY . .
 
 RUN corepack enable
-RUN yarn install --frozen-lockfile || npm install
-
-COPY . .
+RUN yarn install --frozen-lockfile --ignore-engines || npm install --ignore-engines
 
 EXPOSE 3000
 
