@@ -12,10 +12,9 @@ jobs:
 
       - name: Unzip file
         run: |
-          unzip -o LAKSHAN_X_MD_FINAL_PUBLIC.zip
-          rm LAKSHAN_X_MD_FINAL_PUBLIC.zip
-          # unzip unama ena folder eke athule thiyena files tika eliyata ganna
-          # folder eke nama mokak unath meka wada karanawa
+          ls -la
+          unzip -o LAKSHAN_X_MD_BASE.zip
+          rm LAKSHAN_X_MD_BASE.zip
           for d in */; do
             if [ "$d" != ".github/" ]; then
               cp -r "$d". . 2>/dev/null || true
@@ -30,4 +29,4 @@ jobs:
           git config --local user.name "GitHub Action"
           git add -A
           git commit -m "Unzipped LAKSHAN_X_MD" || echo "No changes to commit"
-          git push 
+          git push
