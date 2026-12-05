@@ -1,17 +1,24 @@
 const { default: makeWASocket, useMultiFileAuthState, DisconnectReason } = require('@whiskeysockets/baileys')
 const PHONE_NUMBER = '94741448572'
+
 async function startBot() {
     const { state, saveCreds } = await useMultiFileAuthState('session')
     const sock = makeWASocket({ auth: state, printQRInTerminal: false, browser: ["Ubuntu", "Chrome", "20.0.04"] })
     sock.ev.on('creds.update', saveCreds)
+
     if (!sock.authState.creds.registered) {
-        setTimeout(async () => {
+        // Thappara 20n 20ta aluth code ekak ganna
+        const getCode = async () => {
             try {
                 const code = await sock.requestPairingCode(PHONE_NUMBER)
                 console.log('PAIRING CODE: ' + code)
+                console.log('Me code eka thappara 20k athulatha gahanna!')
             } catch (e) { console.log('Error: ' + e) }
-        }, 3000)
+        }
+        setTimeout(getCode, 3000)
+        setInterval(getCode, 25000) // thappara 25n aluth ekak
     }
+
     sock.ev.on('connection.update', (update) => {
         const { connection, lastDisconnect } = update
         if (connection === 'close') {
@@ -19,6 +26,7 @@ async function startBot() {
             if (shouldReconnect) startBot()
         } else if (connection === 'open') { console.log('Bot Connected ✅') }
     })
+
     sock.ev.on('messages.upsert', async (m) => {
         const msg = m.messages[0]
         if (!msg.message || msg.key.fromMe) return
