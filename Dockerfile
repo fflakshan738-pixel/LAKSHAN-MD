@@ -9,7 +9,8 @@ COPY . .
 RUN npm install --ignore-scripts --legacy-peer-deps
 
 ENV SKIP_VPS_LOCK=true
+ENV PORT=8000
 
-EXPOSE 3000
+EXPOSE 8000
 
 CMD ["node", "index.js"]
